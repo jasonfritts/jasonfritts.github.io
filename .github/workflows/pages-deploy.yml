@@ -63,7 +63,8 @@ jobs:
           status=$?
           cat proofer.log
           if [ $status -ne 0 ]; then
-            msg=$(grep -v '^\s*$' proofer.log | head -c 60000 | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}1')
+            # one line per distinct problem (the detail lines are indented)
+            msg=$(grep -E '^\s+\S' proofer.log | sed -e 's/^\s*//' | sort | uniq -c | sort -rn | head -c 3500 | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}1')
             echo "::warning title=html-proofer found problems::$msg"
           fi
           exit 0

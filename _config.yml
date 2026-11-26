@@ -232,6 +232,6 @@ jekyll-archives:
     category: category
     tag: tag
   permalinks:
-    # WordPress-style paths
-    tag: /tag/:name/
-    category: /category/:name/
+    # The theme links to these paths, so keep them as-is.
+    tag: /tags/:name/
+    category: /categories/:name/
