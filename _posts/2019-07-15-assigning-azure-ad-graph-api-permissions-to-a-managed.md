@@ -55,11 +55,11 @@ $content = $response.Content | ConvertFrom-Json
 $token = $content.access_token
 ```
 
-You can copy\paste the value of $token to[https://jwt.io](http://%20https://jwt.io) to verify that your token is showing the Directory.Read.All permission properly.
+You can copy\paste the value of $token to [https://jwt.io](https://jwt.io) to verify that your token is showing the Directory.Read.All permission properly.
 
 ![](/wp-content/uploads/2019/07/image-1.png){: width="429" height="397" }
 
-_Output of pasting $token contents to [[https://jwt.io](https://jwt.io)https://jwt.i](http://%20https://jwt.io)[o](https://jwt.io) to verify Directory.Read.All role_
+_Output of pasting $token contents to [https://jwt.io](https://jwt.io) to verify Directory.Read.All role_
 
 If for some reason your $token does not show the Directory.Read.All permission, try rebooting your Azure Virtual Machine as it is possible a previous failed request for a bearer token was cached on your VM
 

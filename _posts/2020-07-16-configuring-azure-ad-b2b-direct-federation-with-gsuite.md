@@ -43,8 +43,8 @@ A couple key points to highlight before you begin configuring **[SAML/WS-Fed ide
 
 | IDPEmail\* | Basic Information | Primary Email |
 |---|---|---|
-| urn:oasis:names:tc:SAML:2.0:nameid-format:persistent | Basic Information | Primary Email |
-| [http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress](http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress) | Basic Information | Primary Email |
+| `urn:oasis:names:tc:SAML:2.0:nameid-format:persistent` | Basic Information | Primary Email |
+| `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` | Basic Information | Primary Email |
 
 1. From [https://support.google.com/a/answer/6363817?hl=en](https://support.google.com/a/answer/6363817?hl=en) follow Step 5. “Enable the Office 365 app” and Choose Edit Service -> Service Status -> ON for everyone
 
