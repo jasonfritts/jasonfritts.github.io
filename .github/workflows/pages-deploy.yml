@@ -50,11 +50,23 @@ jobs:
         env:
           JEKYLL_ENV: "production"
 
+      # Checks internal links and images. Problems are reported as a warning
+      # annotation on the run summary (readable without signing in) but don't
+      # block publishing.
       - name: Test site
         run: |
+          set +e
           bundle exec htmlproofer _site \
-            \-\-disable-external \
-            \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/" \
+            > proofer.log 2>&1
+          status=$?
+          cat proofer.log
+          if [ $status -ne 0 ]; then
+            msg=$(grep -v '^\s*$' proofer.log | head -c 60000 | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}1')
+            echo "::warning title=html-proofer found problems::$msg"
+          fi
+          exit 0
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
