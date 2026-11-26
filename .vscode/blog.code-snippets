@@ -1,0 +1,57 @@
+{
+  // Type the prefix and press Tab (or Ctrl+Space to see the list).
+  "Post header": {
+    "scope": "markdown",
+    "prefix": "post",
+    "description": "Front matter for a new blog post",
+    "body": [
+      "---",
+      "title: \"${1:Post title}\"",
+      "date: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE $CURRENT_HOUR:$CURRENT_MINUTE:00 -0500",
+      "categories: [${2:Azure}]",
+      "tags: [${3:EntraID}]",
+      "---",
+      "",
+      "$0"
+    ]
+  },
+  "Image with caption": {
+    "scope": "markdown",
+    "prefix": "img",
+    "description": "Image with an optional caption underneath",
+    "body": [
+      "![${1:Alt text}](${2:/assets/img/posts/file.png})",
+      "_${3:Caption}_",
+      "$0"
+    ]
+  },
+  "Code block": {
+    "scope": "markdown",
+    "prefix": "code",
+    "description": "Fenced code block",
+    "body": [
+      "```${1|powershell,shell,json,http,yaml,xml,text|}",
+      "$0",
+      "```"
+    ]
+  },
+  "Tip box": {
+    "scope": "markdown",
+    "prefix": "tip",
+    "description": "Highlighted tip / info / warning / danger box",
+    "body": [
+      "> ${2:Text}",
+      "{: .prompt-${1|tip,info,warning,danger|} }",
+      "$0"
+    ]
+  },
+  "YouTube video": {
+    "scope": "markdown",
+    "prefix": "youtube",
+    "description": "Embed a YouTube video by its id",
+    "body": [
+      "{% include embed/youtube.html id='${1:VIDEO_ID}' %}",
+      "$0"
+    ]
+  }
+}

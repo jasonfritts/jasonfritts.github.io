@@ -17,7 +17,30 @@ using the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme, host
 Post URLs use the same pattern as WordPress (`/:year/:month/:day/:slug/`). Posts with very long slugs
 have a shorter filename and a `slug:` line in their front matter that keeps the original URL.
 
-## Writing a new post
+## Writing a new post (VS Code)
+
+Open this folder in VS Code (**File → Open Folder → `C:\Code\Blog`**), then:
+
+1. **Terminal → Run Task… → New post**, and type the title. This creates
+   `_posts/YYYY-MM-DD-your-title.md` with the header filled in and opens it.
+   (**New draft** does the same in `_drafts/`; drafts are never published.
+   To publish one, move it into `_posts/` and put the date in front of its file name.)
+2. Write in Markdown. `Ctrl+K V` opens a live preview beside the editor.
+3. **Screenshots:** copy and press `Ctrl+V` in the post (or drag an image file in). VS Code saves
+   it to `assets/img/posts/<post file name>/` and inserts the link. Add a caption by putting
+   `_Caption text_` on the line under the image.
+4. **Snippets** — type the word and press `Tab`:
+   `post` (header), `img` (image + caption), `code` (code block), `tip` (highlighted box),
+   `youtube` (video embed).
+5. **Publish:** Source Control panel (`Ctrl+Shift+G`) → type a message → **Commit**.
+   It commits everything and pushes in one step. The site updates about a minute later;
+   if a link or image is broken, the run in the repo's **Actions** tab turns red and the
+   live site stays as it was until it's fixed.
+
+Pasted images get links relative to the post (`../assets/...`) so the VS Code preview works;
+`_plugins/relative-asset-links.rb` turns them into `/assets/...` links when the site is built.
+
+### Writing by hand
 
 Add `_posts/2026-12-01-my-post-title.md`:
 

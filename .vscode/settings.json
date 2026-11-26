@@ -1,0 +1,38 @@
+{
+  // Pasting or dropping an image into a post saves it under
+  // assets/img/posts/<post file name>/ (instead of next to the post).
+  "markdown.copyFiles.destination": {
+    "_posts/**/*.md": "/assets/img/posts/${documentBaseName}/",
+    "_drafts/**/*.md": "/assets/img/posts/${documentBaseName}/"
+  },
+  "markdown.editor.filePaste.enabled": "always",
+  "markdown.editor.drop.enabled": "always",
+  "markdown.editor.filePaste.copyIntoWorkspace": "mediaFiles",
+  "markdown.editor.drop.copyIntoWorkspace": "mediaFiles",
+
+  // Comfortable prose editing
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": { "other": "off", "comments": "off", "strings": "off" },
+    "editor.tabCompletion": "onlySnippets"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+
+  // Hide build output from the file list and search
+  "files.exclude": {
+    "_site": true,
+    ".jekyll-cache": true
+  },
+  "search.exclude": {
+    "_site": true,
+    ".jekyll-cache": true,
+    "wp-content": true
+  },
+
+  // Committing and pushing from the Source Control panel
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.postCommitCommand": "sync"
+}
