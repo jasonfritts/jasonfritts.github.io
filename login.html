@@ -1,0 +1,72 @@
+---
+layout: page
+title: Login
+permalink: /login/
+sitemap: false
+---
+
+<!--
+  Signs in with Microsoft Entra External ID (tenant ciamjafritts, custom domain
+  customers.jasonfritts.me) using MSAL.js and shows the returned id_token decoded.
+  App registration: "Blog Login", client ID 9f6b7c84-f3d5-428c-8e16-eff918bda5a6 (SPA).
+  Everything happens in the reader's browser; the token is never sent anywhere else.
+-->
+
+<div id="login-app">
+  <p id="login-status" class="text-muted">Loading…</p>
+
+  <div id="login-actions" class="mb-4 d-none">
+    <button type="button" id="btn-signin" class="btn btn-primary me-2">
+      <i class="fas fa-right-to-bracket me-1"></i>Sign in
+    </button>
+    <button type="button" id="btn-signout" class="btn btn-outline-secondary me-2 d-none">
+      <i class="fas fa-right-from-bracket me-1"></i>Sign out
+    </button>
+    <button type="button" id="btn-copy" class="btn btn-outline-secondary d-none">
+      <i class="far fa-copy me-1"></i>Copy raw token
+    </button>
+  </div>
+
+  <div id="token-view" class="d-none">
+    <h2 class="mt-0">Claims</h2>
+    <div class="table-wrapper">
+      <table id="claims-table">
+        <thead><tr><th>Claim</th><th>Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>Header</h2>
+    <pre class="jwt-json" id="jwt-header"></pre>
+
+    <h2>Payload</h2>
+    <pre class="jwt-json" id="jwt-payload"></pre>
+
+    <h2>Raw id_token</h2>
+    <pre class="jwt-raw" id="jwt-raw"></pre>
+  </div>
+</div>
+
+<style>
+  #login-app pre {
+    padding: 1rem;
+    border-radius: 6px;
+    background: var(--highlight-bg-color);
+    color: var(--highlighter-rouge-color, var(--text-color));
+    font-size: .85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  #jwt-raw .h { color: #fb015b; }
+  #jwt-raw .p { color: #d63aff; }
+  #jwt-raw .s { color: #00b9f1; }
+  #claims-table td:first-child { white-space: nowrap; font-family: monospace; }
+  #claims-table td:last-child { word-break: break-all; }
+</style>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.30.0/lib/msal-browser.min.js"
+  integrity="sha256-K1gBZQZKak7AQevUSDIpkXJoiiOkLDuB1lMUeZ26BOs="
+  crossorigin="anonymous"
+></script>
+<script src="{{ '/assets/js/login.js' | relative_url }}"></script>
