@@ -151,7 +151,10 @@ assets:
 pwa:
   enabled: true # The option for PWA feature (installable)
   cache:
-    enabled: true # The option for PWA offline cache
+    # Offline cache is OFF so readers always see the latest posts.
+    # Leave this EMPTY (not `false`): with pwa.enabled true and this empty, the theme
+    # removes any service worker a visitor's browser installed earlier.
+    enabled:
     # Paths defined here will be excluded from the PWA cache.
     # Usually its value is the `baseurl` of another website that
     # shares the same domain name as the current website.
