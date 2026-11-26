@@ -24,8 +24,8 @@ However, they all mean essentially the same thing. The user who has signed into 
 
    - [Redemption process limitation with conflicting Contact object](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/redemption-experience#redemption-process-limitation-with-conflicting-contact-object)
    - [External user has a proxyAddress that conflicts with an existing local user](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/troubleshoot#external-user-has-a-proxyaddress-that-conflicts-with-a-proxyaddress-of-an-existing-local-user)
-   - [[Guest user object doesn’t have a proxyAddress](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/troubleshoot#the-guest-user-object-doesnt-have-a-proxyaddress)](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/redemption-experience#redemption-process-limitation-with-conflicting-contact-object)
-   - [https://learn.microsoft.com/en-us/azure/active-directory/external-identities/redemption-experience#redemption-process-limitation-with-conflicting-contact-object](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/redemption-experience#redemption-process-limitation-with-conflicting-contact-object)[Guest user was invited succesfully but the email attribute isnt populating](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/troubleshoot#a-guest-user-was-invited-successfully-but-the-email-attribute-isnt-populating)
+   - [Guest user object doesn’t have a proxyAddress](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/troubleshoot#the-guest-user-object-doesnt-have-a-proxyaddress)
+   - [Guest user was invited succesfully but the email attribute isnt populating](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/troubleshoot#a-guest-user-was-invited-successfully-but-the-email-attribute-isnt-populating)
 
 ![](/wp-content/uploads/2023/09/2023-09-18_10-20-03.jpg){: width="1024" height="453" }
 

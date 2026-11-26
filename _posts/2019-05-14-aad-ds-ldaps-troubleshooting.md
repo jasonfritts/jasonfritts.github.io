@@ -46,7 +46,10 @@ _Verify that certificate thumbprint matches LDAPS thumbprint found in portal_
 
 You can also verify this via an administrative PowerShell cmd prompt and cmds like:
 
-PS C:\ cd cert:\\\<br>PS Cert:\\> get-childitem -Path ’53F65017E5614959824FA5147A8173CAF8662D73′ -Recurse
+```powershell
+PS C:\> cd cert:\
+PS Cert:\> Get-ChildItem -Path '53F65017E5614959824FA5147A8173CAF8662D73' -Recurse
+```
 
 ![](/wp-content/uploads/2019/05/cert3.png){: width="644" height="258" }
 
