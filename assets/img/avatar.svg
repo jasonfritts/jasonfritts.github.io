@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">JF</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#0f2744"/>
+      <stop offset="0.6" stop-color="#0a1830"/>
+      <stop offset="1" stop-color="#040a16"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="letters" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e3a5c" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#062033" stop-opacity="0.85"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.6" fill="#3b82f6" fill-opacity="0.35"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#dots)"/>
+
+  <!-- radar rings -->
+  <g fill="none" stroke="#22d3ee">
+    <circle cx="256" cy="256" r="236" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="4 14"/>
+    <circle cx="256" cy="256" r="200" stroke-opacity="0.12" stroke-width="2"/>
+    <path d="M256 20 A236 236 0 0 1 471 160" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M256 492 A236 236 0 0 1 41 352" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- binary noise -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#67e8f9" fill-opacity="0.28">
+    <text x="64" y="128">01001010</text>
+    <text x="330" y="110">1011 0110</text>
+    <text x="52" y="400">0100 0110</text>
+    <text x="356" y="404">10010</text>
+    <text x="196" y="482">01101011</text>
+  </g>
+
+  <!-- circuit traces -->
+  <g fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" filter="url(#softGlow)">
+    <path d="M372 200 H408 L438 170 H462"/>
+    <path d="M372 300 H398 L428 330 H456"/>
+    <path d="M140 200 H104 L74 170 H50"/>
+    <path d="M140 300 H114 L84 330 H56"/>
+    <path d="M256 104 V72 L284 44"/>
+    <path d="M214 119 V86 L186 58"/>
+    <path d="M256 414 V452"/>
+    <path d="M206 392 L184 428 H160"/>
+    <path d="M306 392 L328 428 H352"/>
+  </g>
+  <g fill="#0a1830" stroke="url(#accent)" stroke-width="4">
+    <circle cx="468" cy="170" r="7"/>
+    <circle cx="462" cy="330" r="7"/>
+    <circle cx="44" cy="170" r="7"/>
+    <circle cx="50" cy="330" r="7"/>
+    <circle cx="289" cy="39" r="7"/>
+    <circle cx="181" cy="53" r="7"/>
+    <circle cx="256" cy="459" r="7"/>
+    <circle cx="153" cy="428" r="7"/>
+    <circle cx="359" cy="428" r="7"/>
+  </g>
+
+  <!-- shield -->
+  <path d="M256 102 L374 144 V252 Q374 358 256 416 Q138 358 138 252 V144 Z"
+        fill="url(#shieldFill)" stroke="url(#accent)" stroke-width="9" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M256 124 L354 159 V252 Q354 343 256 394 Q158 343 158 252 V159 Z"
+        fill="none" stroke="#22d3ee" stroke-opacity="0.3" stroke-width="2"/>
+
+  <!-- JF monogram -->
+  <g transform="translate(256 262) scale(0.92) translate(-254 -260)" fill="url(#letters)" filter="url(#softGlow)">
+    <!-- J -->
+    <path d="M178 185 H248 V211 H233 V290 Q233 336 192 336 Q168 336 155 321 L172 301 Q180 310 192 310 Q207 310 207 290 V211 H178 Z"/>
+    <!-- F -->
+    <path d="M268 185 H352 V211 H294 V247 H338 V273 H294 V336 H268 Z"/>
+  </g>
+  <!-- circuit nodes on the letters -->
+  <g fill="#22d3ee">
+    <circle cx="353" cy="205" r="6"/>
+    <circle cx="340" cy="262" r="6"/>
+  </g>
+</svg>
