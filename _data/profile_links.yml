@@ -16,3 +16,8 @@
   icon: fab fa-github
   color: "#24292f"
   url: https://github.com/jasonfritts
+
+- label: YouTube
+  icon: fab fa-youtube
+  color: "#ff0000"
+  url: https://www.youtube.com/@jasonfritts3602
