@@ -17,7 +17,7 @@ timezone: Etc/GMT+5
 
 title: Entra Support Notes # the main title
 
-tagline: Random thoughts from an AAD support engineer # it will display as the subtitle
+tagline: Random thoughts from an Entra support engineer # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   Notes, how-tos and troubleshooting tips for Azure AD / Microsoft Entra ID from an AAD support engineer.
