@@ -1,0 +1,18 @@
+# Labeled links shown under the tagline in the left sidebar (see _includes/sidebar.html).
+# Add, remove or reorder entries freely. Icons: https://fontawesome.com/search?ic=brands
+# An entry with an empty url is skipped.
+
+- label: LinkedIn
+  icon: fab fa-linkedin
+  color: "#0a66c2"
+  url: https://www.linkedin.com/in/jason-fritts/
+
+- label: Twitter
+  icon: fab fa-twitter
+  color: "#1da1f2"
+  url: https://x.com/jasonfritts
+
+- label: GitHub
+  icon: fab fa-github
+  color: "#24292f"
+  url: https://github.com/jasonfritts
