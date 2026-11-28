@@ -157,6 +157,7 @@
 
       case 'continue':
         setStatus('Finishing sign-in…');
+        log('(next)', 'continue link: ' + (link(res, 'continue') || '(none, using authorize-challenge)'), '');
         return postForm(link(res, 'continue') || AUTHZ_PATH, { continuation_token: flow.ct }).then(handle);
 
       case 'interactionRequired':
