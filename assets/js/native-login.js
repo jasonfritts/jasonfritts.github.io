@@ -137,8 +137,9 @@
 
     switch (res.state) {
       case 'redirect':
-        setStatus('This account can\'t sign in natively (the service asked for a browser redirect). ' +
-          'Use the regular Login page instead.', 'error');
+        setStatus('The service asked for a browser redirect, so native sign-in can\'t continue. ' +
+          'Usually this means there is no email-and-password account for that address in this tenant. ' +
+          'Check the email, or use the regular Login page.', 'error');
         showStep('step-username');
         return;
 
