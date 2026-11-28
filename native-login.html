@@ -1,0 +1,95 @@
+---
+layout: page
+title: Native Sign-in
+permalink: /native-login/
+sitemap: false
+---
+
+<!--
+  Embedded sign-in with Entra External ID Native Authentication API V2 (preview).
+  No redirect: the email/password form below talks to the API directly through a small
+  CORS proxy (https://nativeauth.jasonfritts.me, a Cloudflare Worker that forwards to
+  ciamjafritts.ciamlogin.com). App registration: "Blog Native Auth",
+  client ID a4eeccb4-a001-4c66-9a99-f48cffa83fb4, user flow LocalEmailOnly.
+  The tokens stay in this browser tab (sessionStorage).
+-->
+
+<div id="native-app">
+  <p id="native-status" class="text-muted">Sign in with your email account. This form uses the Native Authentication API, so you never leave this page.</p>
+
+  <form id="step-username" class="native-step d-none" autocomplete="on">
+    <label for="native-username" class="form-label">Email</label>
+    <input id="native-username" name="username" type="email" class="form-control mb-3" autocomplete="username" required>
+    <button type="submit" class="btn btn-primary">Continue</button>
+  </form>
+
+  <form id="step-password" class="native-step d-none" autocomplete="on">
+    <p class="mb-2">Signing in as <strong class="native-who"></strong></p>
+    <label for="native-password" class="form-label">Password</label>
+    <input id="native-password" name="password" type="password" class="form-control mb-3" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-primary me-2">Sign in</button>
+    <button type="button" class="btn btn-link native-restart">Use a different email</button>
+  </form>
+
+  <form id="step-code" class="native-step d-none" autocomplete="off">
+    <p class="mb-2" id="native-code-hint">Enter the code we sent you.</p>
+    <label for="native-code" class="form-label">Code</label>
+    <input id="native-code" name="code" inputmode="numeric" class="form-control mb-3" autocomplete="one-time-code" required>
+    <button type="submit" class="btn btn-primary me-2">Verify</button>
+    <button type="button" class="btn btn-link native-restart">Start over</button>
+  </form>
+
+  <div id="native-actions" class="mb-4 d-none">
+    <button type="button" id="native-signout" class="btn btn-outline-secondary me-2">
+      <i class="fas fa-right-from-bracket me-1"></i>Sign out
+    </button>
+    <button type="button" id="native-copy" class="btn btn-outline-secondary">
+      <i class="far fa-copy me-1"></i>Copy raw token
+    </button>
+  </div>
+
+  <div id="native-token-view" class="d-none">
+    <h2 class="mt-0">Claims</h2>
+    <div class="table-wrapper">
+      <table id="native-claims">
+        <thead><tr><th>Claim</th><th>Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>Header</h2>
+    <pre id="native-jwt-header"></pre>
+
+    <h2>Payload</h2>
+    <pre id="native-jwt-payload"></pre>
+
+    <h2>Raw id_token</h2>
+    <pre id="native-jwt-raw"></pre>
+  </div>
+
+  <details id="native-log-wrap" class="mt-4">
+    <summary>API calls made on this page</summary>
+    <ol id="native-log" class="small mt-2"></ol>
+  </details>
+</div>
+
+<style>
+  #native-app .native-step { max-width: 26rem; }
+  #native-app pre {
+    padding: 1rem;
+    border-radius: 6px;
+    background: var(--highlight-bg-color);
+    color: var(--highlighter-rouge-color, var(--text-color));
+    font-size: .85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  #native-jwt-raw .h { color: #fb015b; }
+  #native-jwt-raw .p { color: #d63aff; }
+  #native-jwt-raw .s { color: #00b9f1; }
+  #native-claims td:first-child { white-space: nowrap; font-family: monospace; }
+  #native-claims td:last-child { word-break: break-all; }
+  #native-log { font-family: monospace; word-break: break-all; }
+</style>
+
+<script src="{{ '/assets/js/native-login.js' | relative_url }}"></script>

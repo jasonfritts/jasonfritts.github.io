@@ -1,7 +1,8 @@
 <!-- The Top Bar -->
 <!--
   Local override of jekyll-theme-chirpy v7.6.0 _includes/topbar.html.
-  Only change: the "Login" link (#topbar-login) and its small style block at the end.
+  Only changes: the "Login" (#topbar-login) and "Native" (#topbar-native-login) links
+  and the small style block at the end.
   When upgrading Chirpy, copy the new theme file and re-add those two pieces.
 -->
 
@@ -87,6 +88,16 @@
     >
       <i class="fas fa-right-to-bracket fa-fw"></i><span class="d-none d-sm-inline ms-1">Login</span>
     </a>
+
+    <a
+      id="topbar-native-login"
+      class="btn btn-link text-decoration-none text-nowrap"
+      href="{{ '/native-login/' | relative_url }}"
+      aria-label="Native sign-in"
+      title="Embedded sign-in (Native Authentication API)"
+    >
+      <i class="fas fa-key fa-fw"></i><span class="d-none d-sm-inline ms-1">Native</span>
+    </a>
   </div>
 </header>
 
@@ -98,4 +109,8 @@
   @media (min-width: 1200px) { #search { margin-right: 1rem !important; } }
   /* hide Login while the mobile search bar is open */
   #search.d-flex ~ #topbar-login { display: none !important; }
+  /* the separate Native sign-in link: same look, hidden the same way */
+  #topbar-native-login { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
+  #topbar-native-login:hover { opacity: .8; }
+  #search.d-flex ~ #topbar-native-login { display: none !important; }
 </style>
