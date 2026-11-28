@@ -80,6 +80,7 @@
       {{- site.data.locales[include.lang].search.cancel -}}
     </button>
 
+    <div id="topbar-auth">
     <a
       id="topbar-login"
       class="btn btn-link text-decoration-none text-nowrap"
@@ -98,6 +99,7 @@
     >
       <i class="fas fa-key fa-fw"></i><span class="d-none d-sm-inline ms-1">Native</span>
     </a>
+    </div>
   </div>
 </header>
 
@@ -112,5 +114,7 @@
   /* the separate Native sign-in link: same look, hidden the same way */
   #topbar-native-login { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
   #topbar-native-login:hover { opacity: .8; }
-  #search.d-flex ~ #topbar-native-login { display: none !important; }
+  /* both sign-in links sit together as one item, so the top bar doesn't spread them apart */
+  #topbar-auth { display: flex; align-items: center; flex-shrink: 0; }
+  #search.d-flex ~ #topbar-auth { display: none !important; }
 </style>
