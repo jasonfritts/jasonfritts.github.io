@@ -60,7 +60,18 @@
 
   // ---- HTTP -----------------------------------------------------------------------
 
+  // Links usually come back as "/{tenant}/...", but some (like "continue") can be full
+  // URLs on ciamjafritts.ciamlogin.com. Either way, send only the path to the proxy.
+  function toPath(href) {
+    if (/^https?:\/\//i.test(href)) {
+      var u = new URL(href);
+      return u.pathname + u.search;
+    }
+    return href;
+  }
+
   function send(path, opts) {
+    path = toPath(path);
     return fetch(PROXY + path, opts).then(function (res) {
       log(opts.method, path, res.status);
       return res.text().then(function (text) {
@@ -72,7 +83,8 @@
         return body;
       });
     }, function () {
-      throw new Error('Could not reach the sign-in proxy (' + PROXY + ').');
+      log(opts.method, path, 'network/CORS error');
+      throw new Error('Could not reach the sign-in proxy (' + PROXY + ') for ' + path + '.');
     });
   }
 
