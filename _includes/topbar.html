@@ -1,7 +1,8 @@
 <!-- The Top Bar -->
 <!--
   Local override of jekyll-theme-chirpy v7.6.0 _includes/topbar.html.
-  Only changes: the "Login" (#topbar-login) and "Native" (#topbar-native-login) links
+  Only changes: the "Login" (#topbar-login), "Native" (#topbar-native-login) and
+  "MSAL" (#topbar-msal-login) links
   and the small style block at the end.
   When upgrading Chirpy, copy the new theme file and re-add those two pieces.
 -->
@@ -99,6 +100,16 @@
     >
       <i class="fas fa-key fa-fw"></i><span class="d-none d-sm-inline ms-1">Native</span>
     </a>
+
+    <a
+      id="topbar-msal-login"
+      class="btn btn-link text-decoration-none text-nowrap"
+      href="{{ '/msal-native-login/' | relative_url }}"
+      aria-label="MSAL native sign-in"
+      title="Embedded sign-in and sign-up with MSAL.js (Native Authentication API)"
+    >
+      <i class="fas fa-user-shield fa-fw"></i><span class="d-none d-sm-inline ms-1">MSAL</span>
+    </a>
     </div>
   </div>
 </header>
@@ -114,6 +125,9 @@
   /* the separate Native sign-in link: same look, hidden the same way */
   #topbar-native-login { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
   #topbar-native-login:hover { opacity: .8; }
+  /* the third link (MSAL.js native sign-in page): same look */
+  #topbar-msal-login { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
+  #topbar-msal-login:hover { opacity: .8; }
   /* both sign-in links sit together as one item, so the top bar doesn't spread them apart */
   #topbar-auth { display: flex; align-items: center; flex-shrink: 0; }
   #search.d-flex ~ #topbar-auth { display: none !important; }

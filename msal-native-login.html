@@ -1,0 +1,130 @@
+---
+layout: page
+title: MSAL Native Sign-in
+permalink: /msal-native-login/
+sitemap: false
+---
+
+<!--
+  Embedded sign-in, sign-up, MFA and password reset with the Native Authentication API V2
+  (preview), using MSAL.js (@azure/msal-browser 5.30.0, CustomAuthPublicClientApplication)
+  the way the Microsoft quickstart does.
+  Authority and API base: https://customers.jasonfritts.me/<tenant GUID>, the tenant's custom
+  URL domain on Azure Front Door, which adds the CORS headers for https://www.jasonfritts.me.
+  App registration: "Blog Native Auth" (a4eeccb4-a001-4c66-9a99-f48cffa83fb4), user flow
+  LocalEmailOnly. The MSAL bundle is built by tools/msal-custom-auth.
+  Tokens stay in this browser tab (sessionStorage).
+-->
+
+<div id="mn-app">
+  <p id="mn-status" class="text-muted">Loading MSAL…</p>
+
+  <!-- start: email + what to do -->
+  <form id="mn-start" class="mn-step d-none" autocomplete="on">
+    <label for="mn-email" class="form-label">Email</label>
+    <input id="mn-email" type="email" class="form-control mb-3" autocomplete="username" required>
+    <button type="submit" class="btn btn-primary me-2" data-flow="signIn">Sign in</button>
+    <button type="submit" class="btn btn-outline-primary me-2" data-flow="signUp">Create account</button>
+    <button type="submit" class="btn btn-link" data-flow="reset">Forgot password?</button>
+  </form>
+
+  <!-- a password (sign-in, sign-up, existing account, or new password after reset) -->
+  <form id="mn-password" class="mn-step d-none" autocomplete="on">
+    <p class="mb-2 mn-who-line">Account: <strong class="mn-who"></strong></p>
+    <label for="mn-password-input" class="form-label" id="mn-password-label">Password</label>
+    <input id="mn-password-input" type="password" class="form-control mb-3" required>
+    <button type="submit" class="btn btn-primary me-2">Continue</button>
+    <button type="button" class="btn btn-link mn-restart">Start over</button>
+  </form>
+
+  <!-- a one-time code (email verification, MFA, or method registration) -->
+  <form id="mn-code" class="mn-step d-none" autocomplete="off">
+    <p class="mb-2" id="mn-code-hint">Enter the code we sent you.</p>
+    <label for="mn-code-input" class="form-label">Code</label>
+    <input id="mn-code-input" inputmode="numeric" class="form-control mb-3" autocomplete="one-time-code" required>
+    <button type="submit" class="btn btn-primary me-2">Verify</button>
+    <button type="button" class="btn btn-outline-secondary me-2" id="mn-resend">Send a new code</button>
+    <button type="button" class="btn btn-link mn-restart">Start over</button>
+  </form>
+
+  <!-- choose a method (first factor or MFA) -->
+  <div id="mn-methods" class="mn-step d-none">
+    <p class="mb-2" id="mn-methods-hint">Choose how to verify.</p>
+    <div id="mn-methods-list" class="d-grid gap-2 mb-3"></div>
+    <button type="button" class="btn btn-link mn-restart">Start over</button>
+  </div>
+
+  <!-- register an MFA method (just-in-time registration) -->
+  <form id="mn-register" class="mn-step d-none" autocomplete="on">
+    <p class="mb-2">Your account needs a second verification method before you can sign in.</p>
+    <label for="mn-register-method" class="form-label">Method</label>
+    <select id="mn-register-method" class="form-select mb-3"></select>
+    <label for="mn-register-contact" class="form-label" id="mn-register-contact-label">Email or phone number</label>
+    <input id="mn-register-contact" class="form-control mb-3" required>
+    <button type="submit" class="btn btn-primary me-2">Send code</button>
+    <button type="button" class="btn btn-link mn-restart">Start over</button>
+  </form>
+
+  <!-- sign-up attributes, built from what the user flow asks for -->
+  <form id="mn-attributes" class="mn-step d-none" autocomplete="on">
+    <p class="mb-2">Tell us a little about yourself.</p>
+    <div id="mn-attributes-fields"></div>
+    <button type="submit" class="btn btn-primary me-2">Continue</button>
+    <button type="button" class="btn btn-link mn-restart">Start over</button>
+  </form>
+
+  <div id="mn-actions" class="mb-4 d-none">
+    <button type="button" id="mn-signout" class="btn btn-outline-secondary me-2">
+      <i class="fas fa-right-from-bracket me-1"></i>Sign out
+    </button>
+    <button type="button" id="mn-copy" class="btn btn-outline-secondary">
+      <i class="far fa-copy me-1"></i>Copy raw token
+    </button>
+  </div>
+
+  <div id="mn-token-view" class="d-none">
+    <h2 class="mt-0">Claims</h2>
+    <div class="table-wrapper">
+      <table id="mn-claims">
+        <thead><tr><th>Claim</th><th>Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>Header</h2>
+    <pre id="mn-jwt-header"></pre>
+
+    <h2>Payload</h2>
+    <pre id="mn-jwt-payload"></pre>
+
+    <h2>Raw id_token</h2>
+    <pre id="mn-jwt-raw"></pre>
+  </div>
+
+  <details id="mn-log-wrap" class="mt-4">
+    <summary>Steps and API calls on this page</summary>
+    <ol id="mn-log" class="small mt-2"></ol>
+  </details>
+</div>
+
+<style>
+  #mn-app .mn-step { max-width: 28rem; }
+  #mn-app pre {
+    padding: 1rem;
+    border-radius: 6px;
+    background: var(--highlight-bg-color);
+    color: var(--highlighter-rouge-color, var(--text-color));
+    font-size: .85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  #mn-jwt-raw .h { color: #fb015b; }
+  #mn-jwt-raw .p { color: #d63aff; }
+  #mn-jwt-raw .s { color: #00b9f1; }
+  #mn-claims td:first-child { white-space: nowrap; font-family: monospace; }
+  #mn-claims td:last-child { word-break: break-all; }
+  #mn-log { font-family: monospace; word-break: break-all; }
+</style>
+
+<script src="{{ '/assets/js/msal/msal-custom-auth.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/msal-native-login.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

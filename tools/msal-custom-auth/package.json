@@ -1,0 +1,12 @@
+{
+  "name": "msal-custom-auth-bundle",
+  "private": true,
+  "description": "Builds assets/js/msal/msal-custom-auth.min.js (msal-browser custom-auth entry point as one browser script) for the /msal-native-login/ page.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --global-name=msalCustomAuth --target=es2020 --legal-comments=inline --outfile=../../assets/js/msal/msal-custom-auth.min.js"
+  },
+  "devDependencies": {
+    "@azure/msal-browser": "5.30.0",
+    "esbuild": "0.25.10"
+  }
+}
