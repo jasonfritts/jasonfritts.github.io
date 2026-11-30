@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  base64urlToBuffer, bufferToBase64url, normalizeCredentialId, toCreationOptions, toActivateBody, toSameOriginPath
+  base64urlToBuffer, bufferToBase64url, normalizeCredentialId, toCreationOptions, toActivateBody, toSameOriginPath,
+  fixCredProtect
 } from '../src/webauthn.js';
 
 const bytes = (buf) => Array.from(new Uint8Array(buf));
@@ -35,8 +36,20 @@ const beginPublicKey = {
   excludeCredentials: [{ type: 'public-key', id: 'BwgJ0', transports: [] }],
   authenticatorSelection: { authenticatorAttachment: 'cross-platform', requireResidentKey: true, userVerification: 'required' },
   attestation: 'direct',
-  extensions: { credentialProtectionPolicy: 'userVerificationOptional' }
+  extensions: { hmacCreateSecret: true, enforceCredentialProtectionPolicy: true, credentialProtectionPolicy: 'userVerificationOptional' }
 };
+
+test('enforcing the default credProtect policy is dropped (Chromium rejects it)', () => {
+  const o = toCreationOptions(beginPublicKey, 'customers.jasonfritts.me');
+  assert.deepEqual(o.extensions, { hmacCreateSecret: true, credentialProtectionPolicy: 'userVerificationOptional' });
+  assert.equal(beginPublicKey.extensions.enforceCredentialProtectionPolicy, true);
+  // Stronger policies keep their enforce flag
+  assert.deepEqual(
+    fixCredProtect({ credentialProtectionPolicy: 'userVerificationRequired', enforceCredentialProtectionPolicy: true }),
+    { credentialProtectionPolicy: 'userVerificationRequired', enforceCredentialProtectionPolicy: true }
+  );
+  assert.deepEqual(fixCredProtect({ enforceCredentialProtectionPolicy: true }), {});
+});
 
 test('toCreationOptions overrides the RP ID, decodes buffers and drops the attachment', () => {
   const o = toCreationOptions(beginPublicKey, 'customers.jasonfritts.me');
@@ -50,7 +63,7 @@ test('toCreationOptions overrides the RP ID, decodes buffers and drops the attac
   assert.equal('authenticatorAttachment' in o.authenticatorSelection, false);
   assert.equal(o.authenticatorSelection.userVerification, 'required');
   assert.equal(o.attestation, 'direct');
-  assert.deepEqual(o.extensions, beginPublicKey.extensions);
+  assert.equal(o.extensions.hmacCreateSecret, true);
   // The API response object is not mutated
   assert.equal(beginPublicKey.authenticatorSelection.authenticatorAttachment, 'cross-platform');
   assert.equal(beginPublicKey.rp.id, 'ciamjafritts.ciamlogin.com');

@@ -62,7 +62,26 @@ export function toCreationOptions(publicKey, rpId, defaultTimeoutMs = 120000) {
     delete options.authenticatorSelection.authenticatorAttachment;
   }
   if (!options.hints || !options.hints.length) { delete options.hints; }
+  if (publicKey.extensions) {
+    options.extensions = fixCredProtect(publicKey.extensions);
+  }
   return options;
+}
+
+/*
+ * The API asks for credentialProtectionPolicy "userVerificationOptional" with
+ * enforceCredentialProtectionPolicy true. That is the default policy, and Chromium rejects
+ * enforcing it ("Requested protection policy is inconsistent or incongruent with other requested
+ * parameters", PROTECTION_POLICY_INCONSISTENT in authenticator_common_impl.cc). Enforcing the
+ * default changes nothing, so drop the enforce flag in that case and keep everything else.
+ */
+export function fixCredProtect(extensions) {
+  const ext = { ...extensions };
+  const policy = ext.credentialProtectionPolicy;
+  if (ext.enforceCredentialProtectionPolicy && (!policy || policy === 'userVerificationOptional')) {
+    delete ext.enforceCredentialProtectionPolicy;
+  }
+  return ext;
 }
 
 /* Builds the activate request body from the PublicKeyCredential the browser returned. */
