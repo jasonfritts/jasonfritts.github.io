@@ -1,0 +1,145 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f8;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #5b636e;
+  --border: #d9dde3;
+  --accent: #2a6edb;
+  --accent-text: #ffffff;
+  --danger: #c4314b;
+  --ok-bg: #e7f5ec; --ok-text: #1a6b3a;
+  --err-bg: #fdecef; --err-text: #9b1c33;
+  --info-bg: #eaf1fd; --info-text: #1d4f9c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #212327;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --border: #363a40;
+    --accent: #5b93f0;
+    --accent-text: #0d1117;
+    --danger: #f07087;
+    --ok-bg: #173323; --ok-text: #8fdcaa;
+    --err-bg: #3a1a21; --err-text: #f5a3b2;
+    --info-bg: #1a2a45; --info-text: #a8c6f7;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.top, main, .foot { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: .9rem;
+}
+.top a { color: var(--muted); text-decoration: none; }
+.top a:hover { color: var(--text); }
+.who { display: flex; gap: .75rem; align-items: center; color: var(--muted); }
+
+h1 { font-size: 1.75rem; margin: 1rem 0 .25rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+.lede { color: var(--muted); margin: 0 0 1.5rem; }
+.muted { color: var(--muted); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.panel p:last-child { margin-bottom: 0; }
+
+.banner {
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: .95rem;
+}
+.banner.success { background: var(--ok-bg); color: var(--ok-text); }
+.banner.error { background: var(--err-bg); color: var(--err-text); }
+.banner.info { background: var(--info-bg); color: var(--info-text); }
+.banner .ids { font-size: .8rem; opacity: .85; margin-top: .25rem; word-break: break-all; }
+.banner .link { color: inherit; font-weight: 600; }
+
+.btn {
+  font: inherit;
+  font-size: .95rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: .5rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--muted); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover:not(:disabled) { border-color: var(--danger); }
+
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.passkey-list { list-style: none; margin: 0; padding: 0; }
+.passkey-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--border);
+}
+.passkey-list li:first-child { border-top: 0; padding-top: 0; }
+.passkey-list .name { font-weight: 600; }
+.passkey-list .meta { color: var(--muted); font-size: .85rem; }
+
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.row { display: flex; gap: .5rem; }
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: .5rem .75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
+
+.create-step { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.create-step p { flex-basis: 100%; margin: 0 0 .25rem; }
+
+.foot { padding-top: 1rem; padding-bottom: 2rem; font-size: .85rem; }
+
+@media (max-width: 480px) {
+  .row { flex-direction: column; }
+  .passkey-list li { flex-direction: column; align-items: flex-start; }
+}

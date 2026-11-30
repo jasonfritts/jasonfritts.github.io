@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Manage your passkeys · Jason Fritts</title>
+  <link rel="stylesheet" href="./{{CSS}}">
+  <script type="module" src="./{{JS}}"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="back" id="back-link" href="https://www.jasonfritts.me/">&larr; Back to the blog</a>
+    <div class="who" id="who" hidden>
+      <span id="who-name"></span>
+      <button type="button" class="link" id="btn-signout">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Manage your passkeys</h1>
+    <p class="lede">
+      Sign in to <strong>customers.jasonfritts.me</strong> with your face, fingerprint, PIN or a security key
+      instead of a password. Add a passkey here, then choose it the next time you sign in.
+    </p>
+
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <section id="loading" class="panel">
+      <p class="muted">Loading…</p>
+    </section>
+
+    <section id="signed-out" class="panel" hidden>
+      <h2>Sign in first</h2>
+      <p>
+        You need an account that signs in with an email address and password. You'll be asked to verify with
+        your second factor too.
+      </p>
+      <button type="button" class="btn primary" id="btn-signin">Sign in</button>
+    </section>
+
+    <section id="verify" class="panel" hidden>
+      <h2>Verify it's you</h2>
+      <p id="verify-text">For your security, sign in again and complete verification before changing your passkeys.</p>
+      <button type="button" class="btn primary" id="btn-verify">Verify</button>
+    </section>
+
+    <section id="passkeys" class="panel" hidden>
+      <h2>Your passkeys</h2>
+      <p id="passkeys-empty" class="muted" hidden>You don't have any passkeys yet.</p>
+      <ul id="passkey-list" class="passkey-list"></ul>
+    </section>
+
+    <section id="add" class="panel" hidden>
+      <h2>Add a passkey</h2>
+      <form id="add-form" autocomplete="off">
+        <label for="passkey-name">Name</label>
+        <div class="row">
+          <input id="passkey-name" name="passkey-name" type="text" maxlength="64" placeholder="For example: Work laptop" required>
+          <button type="submit" class="btn primary" id="btn-add">Add passkey</button>
+        </div>
+        <p class="hint">
+          Your browser will offer this device (Windows Hello, iCloud Keychain, Google Password Manager, a password manager),
+          a phone or tablet through a QR code, or a security key. Microsoft Authenticator isn't supported.
+        </p>
+      </form>
+
+      <div id="create-step" class="create-step" hidden>
+        <p><strong>Ready.</strong> Select <em>Create passkey</em> and follow your browser's prompt.</p>
+        <button type="button" class="btn primary" id="btn-create">Create passkey</button>
+        <button type="button" class="btn" id="btn-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section id="not-eligible" class="panel" hidden>
+      <h2>Passkeys aren't available for this account</h2>
+      <p>
+        Only accounts that sign in with an email address or username and a password can add passkeys right now.
+        Accounts that use a one-time code by email, or a Google or other social account, can't yet.
+      </p>
+    </section>
+
+    <section id="unsupported" class="panel" hidden>
+      <h2>This browser can't create passkeys</h2>
+      <p>Use a current version of Edge, Chrome, Safari or Firefox. Passkeys don't work inside in-app browsers.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="muted">Your passkey stays on your device or in your password manager. This page never sees it.</p>
+  </footer>
+</body>
+</html>
