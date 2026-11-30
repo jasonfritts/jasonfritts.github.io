@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "publish": "node build.mjs --publish",
     "test": "node --test test/",
     "serve": "node serve.mjs"
   },

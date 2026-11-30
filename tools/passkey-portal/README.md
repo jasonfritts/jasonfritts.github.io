@@ -8,7 +8,7 @@ It is served at **https://customers.jasonfritts.me/passkeys/**:
 
 ```
 Browser ──► customers.jasonfritts.me (Azure Front Door)
-              ├─ /passkeys/*                  → Azure Storage static website ($web/passkeys/)
+              ├─ /passkeys/*                  → www.jasonfritts.me/passkeys/ (this blog, GitHub Pages)
               └─ everything else (/<tenant>/…) → ciamjafritts.ciamlogin.com (Entra, unchanged)
 ```
 
@@ -20,7 +20,11 @@ Why that host:
 - **Same origin as the API.** The page calls `/<tenant>/api/v1.0/me/methods` on its own origin, so no CORS
   rule or proxy is involved.
 
-This folder is excluded from the Jekyll build (`tools` is in `_config.yml`'s `exclude`).
+The source here is excluded from the Jekyll build (`tools` is in `_config.yml`'s `exclude`). `npm run publish`
+copies the built page into the blog's `/passkeys/` folder, which GitHub Pages serves and Front Door uses as its origin.
+
+Why not Azure Storage: the subscription's MCAPS Governance policy turns public network access off on every new storage
+account, and Front Door Standard can only reach public origins.
 
 ## Files
 
@@ -31,7 +35,7 @@ This folder is excluded from the Jekyll build (`tools` is in `_config.yml`'s `ex
 | `src/api.js` | Calls to the credential management API. |
 | `src/webauthn.js` | Converts API JSON to WebAuthn options and back (RP ID override, base64url). |
 | `src/config.js` | Tenant, domain, client ID, scope. **Set `CLIENT_ID` before deploying.** |
-| `build.mjs` | Bundles MSAL + the page into `dist/passkeys/` with content-hashed JS and CSS names. |
+| `build.mjs` | Bundles MSAL + the page into `dist/passkeys/` with content-hashed JS and CSS names. `--publish` (`npm run publish`) also replaces the blog's `/passkeys/` folder. |
 | `serve.mjs` | Local preview at `http://localhost:4321/passkeys/?demo` (sample data only). |
 | `test/` | Unit tests for `webauthn.js`. |
 
@@ -90,33 +94,22 @@ Errors show the API's message along with its `traceId` and `correlationId`. Toke
    - Add the app to the sign-up/sign-in user flow.
    - Put its Application (client) ID in `src/config.js` as `CLIENT_ID`.
 
-### 2. Storage (same subscription as Front Door)
-
-```powershell
-az storage account create -g <rg> -n <account> --sku Standard_LRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false
-```
-
-```powershell
-az storage blob service-properties update --account-name <account> --static-website --index-document index.html --auth-mode login
-```
-
-Note the static website endpoint, `<account>.<zone>.web.core.windows.net`. It's the Front Door origin.
-
-### 3. Front Door (the profile that already serves customers.jasonfritts.me)
+### 2. Front Door (profile `b2cjafrittsfd`, resource group `B2C`, endpoint `ciamjafritts`)
 
 1. **Origin group** `passkey-portal`:
-   - one origin of type *Storage (static website)*
-   - origin host header set to the `web.core.windows.net` host
+   - one custom origin, `www.jasonfritts.me` (GitHub Pages), with origin host header `www.jasonfritts.me`
+   - HTTPS, certificate subject name check on
    - health probe `HEAD /passkeys/`
 2. **Route** `passkey-portal` on the `customers.jasonfritts.me` domain:
    - patterns `/passkeys` and `/passkeys/*`
    - HTTPS only, redirect HTTP to HTTPS
    - forwards to the `passkey-portal` origin group
-   - caching on, with query strings ignored
+   - caching off, so a new deploy shows up as soon as GitHub Pages has it
 
    Front Door picks the most specific pattern, so the existing Entra route (`/*`) keeps everything else. Don't attach
    the `NativeAuthCors` rule set to this route.
-3. **Rule set** for this route only, which modifies the response headers:
+3. **Rule set** `PasskeyPortalHeaders` for this route only. Its first rule redirects `/passkeys` to `/passkeys/`;
+   otherwise GitHub Pages would redirect to `www.jasonfritts.me`. Its second rule sets the response headers:
    - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`
    - `Referrer-Policy: no-referrer`
    - `X-Content-Type-Options: nosniff`
@@ -125,24 +118,17 @@ Note the static website endpoint, `<account>.<zone>.web.core.windows.net`. It's 
    this same page.
 4. **Check nothing else broke:** `/login/`, `/native-login/`, `/msal-native-login/` and the Entra sign-in page.
 
-### 4. Deploy
+### 3. Deploy
 
 ```powershell
-npm run build
+npm run publish
 ```
 
-```powershell
-az storage blob upload-batch --account-name <account> --auth-mode login -d '$web' -s dist --overwrite --content-cache-control "public, max-age=31536000, immutable" --pattern "passkeys/portal-*"
-```
+This rebuilds the page and replaces the blog's `/passkeys/` folder. Commit that folder and push `main`. The blog's
+Pages workflow deploys it, and Front Door serves it from `customers.jasonfritts.me/passkeys/` straight away.
 
-```powershell
-az storage blob upload --account-name <account> --auth-mode login -c '$web' -n passkeys/index.html -f dist/passkeys/index.html --overwrite --content-cache-control "no-store" --content-type "text/html; charset=utf-8"
-```
-
-Upload the hashed assets first and `index.html` last, so the live page never points at files that don't exist yet.
-Old `portal-*.js` and `portal-*.css` files can be deleted after a deploy.
-
-Purge `/passkeys/*` in Front Door if a stale `index.html` is cached.
+Anyone who opens `www.jasonfritts.me/passkeys/` directly is redirected to `customers.jasonfritts.me/passkeys/`.
+`_config.yml` keeps the folder out of the sitemap.
 
 ## Test checklist
 

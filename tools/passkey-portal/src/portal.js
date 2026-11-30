@@ -384,6 +384,13 @@ async function start() {
 
   if (demo) { startDemo(); return; }
 
+  // The blog (GitHub Pages) also serves this page at www.jasonfritts.me/passkeys/, because it is
+  // Front Door's origin. Send anyone who lands there to the real address.
+  if (!onProductionHost && /(^|\.)jasonfritts\.me$/.test(window.location.hostname)) {
+    window.location.replace('https://' + DOMAIN + PAGE_PATH + window.location.search);
+    return;
+  }
+
   if (!onProductionHost) {
     show();
     banner('This page only works at https://' + DOMAIN + PAGE_PATH + ' because passkeys are tied to that domain. Add ?demo to the address to preview the layout.', 'error');

@@ -200,6 +200,10 @@ defaults:
     values:
       comments: false
   - scope:
+      path: passkeys # built passkey portal, served to users via customers.jasonfritts.me/passkeys/
+    values:
+      sitemap: false
+  - scope:
       path: ""
       type: tabs # see `site.collections`
     values:

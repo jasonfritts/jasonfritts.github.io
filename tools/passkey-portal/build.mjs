@@ -5,7 +5,8 @@
  */
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const OUT = 'dist/passkeys';
 rmSync('dist', { recursive: true, force: true });
@@ -36,3 +37,13 @@ const html = readFileSync('src/index.html', 'utf8')
 writeFileSync(`${OUT}/index.html`, html);
 
 console.log(`Built ${OUT}/index.html, ${jsName} (${(jsText.length / 1024).toFixed(0)} KB), ${cssName}`);
+
+// --publish: replace the blog's /passkeys/ folder with this build. GitHub Pages serves it at
+// www.jasonfritts.me/passkeys/, and Azure Front Door uses that as the origin for
+// customers.jasonfritts.me/passkeys/.
+if (process.argv.includes('--publish')) {
+  const target = fileURLToPath(new URL('../../passkeys', import.meta.url));
+  rmSync(target, { recursive: true, force: true });
+  cpSync(OUT, target, { recursive: true });
+  console.log(`Published to ${target}`);
+}

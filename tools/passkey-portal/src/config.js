@@ -8,7 +8,7 @@ export const TENANT_ID = 'af3b7ac9-c9c4-456c-b59f-0c1cbc7fc98d';
 export const DOMAIN = 'customers.jasonfritts.me';
 
 // Application (client) ID of the "Passkey portal" app registration.
-export const CLIENT_ID = '00000000-0000-0000-0000-000000000000';
+export const CLIENT_ID = '34a276bd-243f-4cf8-8e87-384b33295d21';
 
 // Path the page is served at; also the MSAL redirect URI.
 export const PAGE_PATH = '/passkeys/';
