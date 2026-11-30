@@ -25,6 +25,9 @@ sitemap: false
     <button type="button" id="btn-copy" class="btn btn-outline-secondary d-none">
       <i class="far fa-copy me-1"></i>Copy raw token
     </button>
+    <a id="btn-passkeys" class="btn btn-outline-primary ms-2 d-none" href="https://customers.jasonfritts.me/passkeys/">
+      <i class="fas fa-fingerprint me-1"></i>Manage Passkeys
+    </a>
   </div>
 
   <div id="token-view" class="d-none">
@@ -69,4 +72,4 @@ sitemap: false
   integrity="sha256-K1gBZQZKak7AQevUSDIpkXJoiiOkLDuB1lMUeZ26BOs="
   crossorigin="anonymous"
 ></script>
-<script src="{{ '/assets/js/login.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/login.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

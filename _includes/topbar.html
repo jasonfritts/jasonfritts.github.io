@@ -110,6 +110,16 @@
     >
       <i class="fas fa-user-shield fa-fw"></i><span class="d-none d-sm-inline ms-1">MSAL</span>
     </a>
+
+    <a
+      id="topbar-passkeys"
+      class="btn btn-link text-decoration-none text-nowrap"
+      href="https://customers.jasonfritts.me/passkeys/"
+      aria-label="Manage passkeys"
+      title="Add or remove passkeys for your account (served from customers.jasonfritts.me)"
+    >
+      <i class="fas fa-fingerprint fa-fw"></i><span class="d-none d-sm-inline ms-1">Passkeys</span>
+    </a>
     </div>
   </div>
 </header>
@@ -128,6 +138,9 @@
   /* the third link (MSAL.js native sign-in page): same look */
   #topbar-msal-login { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
   #topbar-msal-login:hover { opacity: .8; }
+  /* the fourth link (passkey portal on customers.jasonfritts.me): same look */
+  #topbar-passkeys { color: var(--link-color); padding-left: .5rem; padding-right: .5rem; }
+  #topbar-passkeys:hover { opacity: .8; }
   /* both sign-in links sit together as one item, so the top bar doesn't spread them apart */
   #topbar-auth { display: flex; align-items: center; flex-shrink: 0; }
   #search.d-flex ~ #topbar-auth { display: none !important; }

@@ -74,6 +74,7 @@
     $('btn-signin').classList.remove('d-none');
     $('btn-signout').classList.add('d-none');
     $('btn-copy').classList.add('d-none');
+    if ($('btn-passkeys')) { $('btn-passkeys').classList.add('d-none'); }
     $('token-view').classList.add('d-none');
   }
 
@@ -86,6 +87,7 @@
     $('btn-signin').classList.add('d-none');
     $('btn-signout').classList.remove('d-none');
     $('btn-copy').classList.remove('d-none');
+    if ($('btn-passkeys')) { $('btn-passkeys').classList.remove('d-none'); }
 
     var tbody = $('claims-table').querySelector('tbody');
     tbody.textContent = '';
